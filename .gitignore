@@ -1,0 +1,6 @@
+# Local runtime data and credentials
+backend/momcare.db
+backend/.env
+backend/.venv/
+__pycache__/
+*.py[cod]
