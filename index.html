@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Momy Care - Baby Health Symptom Checker powered by AI. Ask about your baby's symptoms and get intelligent guidance instantly.">
+  <title>Momy Care | Baby Symptom Checker</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- App Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css?v=recents-pink-1">
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ===================== SIDEBAR (hidden by default) ===================== -->
+    <nav class="sidebar" id="sidebar" aria-label="Navigation menu">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">
+            <i class="fa-solid fa-heart-pulse"></i>
+          </div>
+          <span>Momy Care</span>
+        </div>
+        <button class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <ul class="sidebar-nav">
+        <li>
+          <a href="#" class="sidebar-link active" id="nav-home">
+            <i class="fa-solid fa-house-medical"></i>
+            <span id="sidebar-home-label">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="sidebar-link" id="nav-about">
+            <i class="fa-solid fa-circle-info"></i>
+            <span id="sidebar-about-label">About</span>
+          </a>
+        </li>
+      </ul>
+
+      <section class="sidebar-recents" aria-label="Recent chats">
+        <button class="recents-toggle" id="recents-toggle" type="button" aria-expanded="true">
+          <span id="sidebar-recents-label">Recents</span>
+          <i class="fa-solid fa-chevron-up" id="recents-toggle-icon" aria-hidden="true"></i>
+        </button>
+        <div class="recents-list" id="sidebar-history-list">
+          <p class="recents-empty" id="recents-empty">No recent chats yet.</p>
+        </div>
+      </section>
+
+      <div class="sidebar-footer">
+        <p><i class="fa-solid fa-shield-halved"></i> <span id="sidebar-disclaimer-title">Medical Disclaimer</span></p>
+        <p class="sidebar-disclaimer-text" id="sidebar-disclaimer-text">This is not a medical diagnosis. Always seek professional care when needed.</p>
+      </div>
+    </nav>
+
+    <!-- Sidebar overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- ===================== MAIN PAGE ===================== -->
+    <div class="page-wrapper">
+
+      <!-- ========== HEADER ========== -->
+      <header class="app-header" role="banner">
+        <div class="header-brand">
+          <div class="logo-wrapper">
+            <i class="fa-solid fa-heart-pulse logo-icon"></i>
+            <span class="logo-pulse"></span>
+          </div>
+          <div class="brand-info">
+            <h1 class="brand-name">Momy Care</h1>
+            <span class="brand-tagline">Baby Health Assistant</span>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <!-- Backend Status -->
+          <div class="status-badge offline" id="backend-badge" title="Backend connection status">
+            <span class="status-dot"></span>
+            <span class="status-label" id="status-label">Connecting...</span>
+          </div>
+
+          <!-- Language toggle -->
+          <button class="ctrl-btn" id="lang-btn" title="Switch language / تغيير اللغة" aria-label="Toggle language">
+            <i class="fa-solid fa-globe"></i>
+          </button>
+          <button class="ctrl-btn" id="account-btn" title="Sign in" aria-label="Sign in">
+            <i class="fa-solid fa-user"></i>
+          </button>
+
+          <!-- Hamburger menu -->
+          <button class="hamburger-btn" id="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- ========== MAIN CONTENT ========== -->
+      <main class="main-content" id="main-content" role="main">
+
+        <!-- ---- WELCOME SCREEN (shown when no chat) ---- -->
+        <section class="welcome-screen" id="welcome-screen" aria-label="Welcome section">
+          <div class="welcome-inner">
+            <div class="hero-icon-wrap">
+              <i class="fa-solid fa-baby hero-icon"></i>
+            </div>
+            <h2 class="hero-title" id="hero-title">How is your baby feeling today?</h2>
+            <p class="hero-subtitle" id="hero-subtitle">Describe your baby's symptoms and get instant AI-powered guidance</p>
+          </div>
+        </section>
+
+        <!-- ---- CHAT FEED (messages appear here) ---- -->
+        <div class="chat-feed" id="chat-feed" role="log" aria-live="polite" aria-label="Chat messages">
+          <!-- Dynamic messages appended by JS -->
+        </div>
+
+        <!-- ---- TYPING INDICATOR ---- -->
+        <div class="typing-indicator hidden" id="typing-indicator" aria-hidden="true">
+          <div class="typing-bubble">
+            <div class="assistant-avatar-sm">
+              <i class="fa-solid fa-stethoscope"></i>
+            </div>
+            <div class="typing-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="typing-text" id="typing-text">Searching medical knowledge...</span>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- ========== BOTTOM INPUT PANEL ========== -->
+      <footer class="input-panel" role="contentinfo">
+
+        <!-- Input Controls Row -->
+        <div class="input-controls-row">
+          <!-- Dark/Light mode toggle -->
+          <div class="control-pill" id="theme-control" title="Toggle dark/light mode">
+            <button class="control-pill-btn active" id="light-mode-btn" aria-label="Light mode">
+              <i class="fa-solid fa-sun"></i>
+            </button>
+            <button class="control-pill-btn" id="dark-mode-btn" aria-label="Dark mode">
+              <i class="fa-solid fa-moon"></i>
+            </button>
+          </div>
+
+          <!-- Text size control -->
+          <div class="control-pill" id="text-size-control" title="Adjust text size">
+            <button class="control-pill-btn" id="text-decrease-btn" aria-label="Decrease text size">
+              <span class="text-size-label-sm">A</span>
+            </button>
+            <span class="text-size-indicator" id="text-size-indicator" aria-live="polite">100%</span>
+            <button class="control-pill-btn" id="text-increase-btn" aria-label="Increase text size">
+              <span class="text-size-label-lg">A</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Input Box -->
+        <div class="input-box-wrapper" id="input-box-wrapper">
+          <!-- Microphone button -->
+          <button class="mic-btn" id="mic-btn" aria-label="Start voice input" title="Voice input">
+            <i class="fa-solid fa-microphone" id="mic-icon"></i>
+          </button>
+
+          <!-- Text area -->
+          <textarea
+            id="symptom-input"
+            class="symptom-textarea"
+            placeholder="Ask about your baby's symptom..."
+            rows="1"
+            aria-label="Symptom input"
+            aria-required="true"
+          ></textarea>
+
+          <!-- Send button -->
+          <button class="send-btn" id="send-btn" aria-label="Send symptom question" title="Send">
+            <i class="fa-solid fa-paper-plane" id="send-icon"></i>
+          </button>
+        </div>
+
+        <!-- Validation message -->
+        <div class="validation-msg hidden" id="validation-msg" role="alert">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span id="validation-text">Please describe your baby's symptom before sending.</span>
+        </div>
+
+        <!-- Quick Symptom Buttons -->
+        <div class="quick-symptoms" id="quick-symptoms" aria-label="Quick symptom shortcuts">
+          <button class="symptom-chip" data-symptom="My baby has diarrhea" data-label="Diarrhea" aria-label="Quick select: Diarrhea">
+            <i class="fa-solid fa-droplet"></i>
+            <span>Diarrhea</span>
+          </button>
+          <button class="symptom-chip" data-symptom="My baby is vomiting" data-label="Vomiting" aria-label="Quick select: Vomiting">
+            <i class="fa-solid fa-face-dizzy"></i>
+            <span>Vomiting</span>
+          </button>
+          <button class="symptom-chip" data-symptom="My baby shows signs of dehydration" data-label="Dehydration" aria-label="Quick select: Dehydration">
+            <i class="fa-solid fa-temperature-low"></i>
+            <span>Dehydration</span>
+          </button>
+          <button class="symptom-chip" data-symptom="My baby has a fever" data-label="Fever" aria-label="Quick select: Fever">
+            <i class="fa-solid fa-temperature-high"></i>
+            <span>Fever</span>
+          </button>
+          <button class="symptom-chip" data-symptom="My baby has a cough and difficulty breathing" data-label="Cough / Breathing" aria-label="Quick select: Cough / Difficulty breathing">
+            <i class="fa-solid fa-lungs"></i>
+            <span>Cough / Breathing</span>
+          </button>
+        </div>
+
+        <!-- Disclaimer -->
+        <p class="disclaimer-text" id="disclaimer-text">
+          <i class="fa-solid fa-shield-halved"></i>
+          This is not a medical diagnosis. Seek professional care when needed.
+        </p>
+      </footer>
+    </div><!-- .page-wrapper -->
+  </div><!-- .app-shell -->
+
+  <div class="modal-overlay hidden" id="history-modal" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+    <div class="modal-card history-modal-card">
+      <div class="modal-head">
+        <h3 id="history-modal-title"><i class="fa-solid fa-clock-rotate-left"></i> Chat History</h3>
+        <button class="modal-close-btn" id="history-modal-close-btn" aria-label="Close history"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="history-list" id="history-list"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-title">
+    <div class="modal-card auth-modal-card">
+      <button class="auth-close-btn" id="account-close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="auth-brand-mark"><i class="fa-solid fa-heart-pulse"></i></div>
+      <div class="auth-heading">
+        <h3 id="account-title">Welcome back</h3>
+        <p id="account-subtitle">Sign in to continue caring for your little one.</p>
+      </div>
+      <div class="auth-tabs" role="tablist" aria-label="Account options">
+        <button class="auth-tab active" id="login-tab" type="button" role="tab">Sign in</button>
+        <button class="auth-tab" id="register-tab" type="button" role="tab">Create account</button>
+      </div>
+      <form class="auth-form" id="auth-form" novalidate>
+        <div class="auth-name-fields hidden" id="auth-name-fields">
+          <label class="auth-field"><span class="sr-only">First name</span><i class="fa-regular fa-user"></i><input id="account-first-name" autocomplete="given-name" placeholder="First name"></label>
+          <label class="auth-field"><span class="sr-only">Last name</span><i class="fa-regular fa-user"></i><input id="account-last-name" autocomplete="family-name" placeholder="Last name"></label>
+        </div>
+        <label class="auth-field"><span class="sr-only">Email address</span><i class="fa-regular fa-envelope"></i><input id="account-email" type="email" autocomplete="email" placeholder="Email address" required></label>
+        <label class="auth-field"><span class="sr-only">Password</span><i class="fa-solid fa-lock"></i><input id="account-password" type="password" autocomplete="current-password" placeholder="Password" required><button class="password-toggle" id="password-toggle" type="button" aria-label="Show password"><i class="fa-regular fa-eye"></i></button></label>
+        <div class="auth-meta"><span id="password-hint">At least 8 characters</span><button class="account-link" id="reset-password-btn" type="button">Forgot password?</button></div>
+        <p class="account-status" id="account-status" aria-live="polite"></p>
+        <button class="auth-submit-btn" id="auth-submit-btn" type="submit">Sign in <i class="fa-solid fa-arrow-right"></i></button>
+      </form>
+      <div class="auth-divider"><span id="auth-divider-label">or continue with</span></div>
+      <div class="social-auth" aria-label="Social sign in options">
+        <button type="button" class="social-btn" data-provider="Google" aria-label="Continue with Google" title="Continue with Google"><i class="fa-brands fa-google"></i></button>
+        <button type="button" class="social-btn" data-provider="Apple" aria-label="Continue with Apple" title="Continue with Apple"><i class="fa-brands fa-apple"></i></button>
+        <button type="button" class="social-btn" data-provider="Facebook" aria-label="Continue with Facebook" title="Continue with Facebook"><i class="fa-brands fa-facebook-f"></i></button>
+      </div>
+      <p class="auth-switch"><span id="auth-switch-copy">Don't have an account?</span> <button id="auth-switch-btn" type="button">Create one</button></p>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST NOTIFICATIONS ===================== -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-label="Notifications"></div>
+
+  <!-- ===================== APP SCRIPT ===================== -->
+  <script src="js/api.js?v=auth-1"></script>
+  <script src="js/app.js?v=recents-pink-2"></script>
+</body>
+</html>
